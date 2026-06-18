@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkedIn Decision Makers</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="28" height="28" rx="6" fill="#0A66C2"/>
+            <text x="5" y="21" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="white">in</text>
+          </svg>
+          <span class="logo-text">DecisionFinder</span>
+        </div>
+        <span class="phase-badge">Phase 1 · Google Search</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="hero">
+        <h1 class="hero-title">Find decision makers<br/><span class="accent">at any company</span></h1>
+        <p class="hero-sub">Search a company name to get a brief overview and surface its top executives from LinkedIn.</p>
+      </section>
+
+      <section class="search-section">
+        <div class="search-box">
+          <input
+            id="companyInput"
+            class="search-input"
+            type="text"
+            placeholder="e.g. Microsoft, Tata, Infosys…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="searchBtn" class="search-btn">
+            <span id="btnText">Search</span>
+            <svg id="btnSpinner" class="spinner hidden" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="10" stroke="white" stroke-width="3" stroke-dasharray="31.4" stroke-dashoffset="10"/>
+            </svg>
+          </button>
+        </div>
+        <p id="errorMsg" class="error-msg hidden"></p>
+      </section>
+
+      <!-- Company Info Card -->
+      <section id="companySection" class="company-section hidden">
+        <div id="companyCard" class="company-card"></div>
+      </section>
+
+      <!-- Decision Makers -->
+      <section id="resultsSection" class="results-section hidden">
+        <div class="results-header">
+          <h2 class="results-title">Decision Makers</h2>
+          <span id="resultsCount" class="results-count"></span>
+        </div>
+        <div id="resultsList" class="results-list"></div>
+      </section>
+
+      <!-- Empty State -->
+      <section id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">🔍</div>
+        <p class="empty-title">No decision makers found</p>
+        <p class="empty-sub">Try a different company name or a more specific search.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Results sourced via Google Search · Profile links open on LinkedIn
+    </footer>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
